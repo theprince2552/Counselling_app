@@ -1,0 +1,75 @@
+{% extends 'account/base.html' %}
+
+{% block title %}Payment{% endblock %}
+
+{% block content %}
+
+<div class="min-h-screen bg-gradient-to-br from-gray-900 to-gray-800 py-10 px-4">
+
+    <div class="max-w-3xl mx-auto bg-gray-800 p-8 rounded-2xl shadow-lg border border-gray-700">
+
+        <!-- Heading -->
+        <h2 class="text-3xl font-bold text-center text-white mb-4">
+             Payment
+        </h2>
+
+        <!-- Welcome -->
+        <p class="text-center text-gray-300 text-lg mb-6">
+            Welcome to <span class="text-blue-400 font-semibold">{{ name }} Counselling</span> 🎓
+        </p>
+
+        <!-- Instructions -->
+        <ul class="space-y-3 text-gray-300 text-sm leading-relaxed">
+
+            <li>✔ Full support till end of counselling</li>
+            <li>✔ Unlimited Call & WhatsApp Support</li>
+            <li>✔ Colleges Covered: AKTU, HBTU, MMMUT, CSJMU, JAC, IPU</li>
+            <li>✔ Best college according to your rank</li>
+            <li>✔ Personalized choice filling by our expert team</li>
+            <li>✔ Zoom video call doubt sessions</li>
+
+        </ul>
+
+        <!-- Checkbox -->
+        <div class="mt-6 flex items-center">
+            <input type="checkbox" id="agree" class="mr-2">
+            <label for="agree" class="text-gray-300 text-sm">
+                I agree to all terms & conditions
+            </label>
+        </div>
+
+        <!-- Pay Button -->
+        <div class="mt-8 text-center">
+            <button onclick="handlePayment()"
+                class="bg-rose-600 hover:bg-rose-700 text-white px-6 py-3 rounded-lg font-semibold shadow-md transition duration-300">
+                Pay Now ₹{{ fee }}
+            </button>
+        </div>
+
+        <form method="POST" id="paymentForm" style="display:none;">
+            {% csrf_token %}
+            <input type="hidden" name="name" value="{{ name }}">
+            <input type="hidden" name="fee" value="{{ fee }}">
+        </form>
+
+        <script>
+        function handlePayment() {
+            const checkbox = document.getElementById('agree');
+
+        if (!checkbox.checked) {
+            alert("Please agree to terms & conditions");
+            return;
+        }
+
+    // 🔥 FORM SUBMIT
+        document.getElementById('paymentForm').submit();
+    }
+    </script>
+
+    </div>
+
+</div>
+
+
+
+{% endblock %}
